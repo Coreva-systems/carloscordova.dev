@@ -12,6 +12,9 @@ export const filters = {
 } satisfies Record<string, T>;
 export type Filter = keyof typeof filters;
 
+/** The projects in the scrolling tour on the home page, in order. */
+export const tour = ['cheros-pos', 'tagi-academy', 'cuidacloud', 'brisalma-dental', 'dsa-course', 'logistics'];
+
 export type Project = {
   slug: string;
   tags: Filter[];
@@ -624,7 +627,10 @@ export const ui = {
   school: { en: 'my coding school', es: 'mi escuela de programación' },
   seeWork: { en: 'See my projects', es: 'Ver mis proyectos' },
   writeMe: { en: 'Write to me', es: 'Escríbeme' },
-  workTitle: { en: 'What I’m building', es: 'Lo que estoy construyendo' },
+  tourTitle: { en: 'Project tour', es: 'Recorrido de proyectos' },
+  skipTour: { en: 'Skip the tour', es: 'Saltar recorrido' },
+  seeProject: { en: 'See the project', es: 'Ver el proyecto' },
+  workTitle: { en: 'Everything I’m building', es: 'Todo lo que estoy construyendo' },
   also: { en: 'More code', es: 'Más código' },
   cloudTitle: { en: 'AWS Cloud Institute graduate', es: 'Graduado de AWS Cloud Institute' },
   cloudBody: {
