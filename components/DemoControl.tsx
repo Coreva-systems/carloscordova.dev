@@ -1,20 +1,19 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { ui } from '@/lib/content';
 import type { Lang } from '@/lib/site';
+
+// One switch for the whole page, so every button agrees. null means nobody has chosen yet.
+let on: boolean | null = null;
+const listeners = new Set<() => void>();
+const set = (next: boolean) => { on = next; listeners.forEach((l) => l()); };
+const subscribe = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; };
 
 /** Plays the demo clips while they are on screen, with one button to stop them all.
     They start paused for people who ask their device for less motion. */
 export function DemoControl({ lang }: { lang: Lang }) {
-  const [on, setOn] = useState(false);
+  const playing = useSyncExternalStore(subscribe, () => on ?? false, () => false);
   const seen = useRef(new Set<HTMLVideoElement>());
-  const playing = useRef(false);
-
-  const apply = (next: boolean) => {
-    playing.current = next;
-    setOn(next);
-    seen.current.forEach((v) => (next ? v.play().catch(() => {}) : v.pause()));
-  };
 
   useEffect(() => {
     const visible = seen.current;
@@ -23,7 +22,7 @@ export function DemoControl({ lang }: { lang: Lang }) {
         const v = e.target as HTMLVideoElement;
         if (e.isIntersecting) {
           visible.add(v);
-          if (playing.current) v.play().catch(() => {});
+          if (on) v.play().catch(() => {});
         } else {
           visible.delete(v);
           v.pause();
@@ -31,9 +30,13 @@ export function DemoControl({ lang }: { lang: Lang }) {
       }
     }, { threshold: 0.35 });
     document.querySelectorAll<HTMLVideoElement>('video[data-demo]').forEach((v) => io.observe(v));
-    const start = requestAnimationFrame(() => apply(!matchMedia('(prefers-reduced-motion: reduce)').matches));
-    return () => { cancelAnimationFrame(start); io.disconnect(); visible.clear(); };
+    if (on === null) set(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+    return () => { io.disconnect(); visible.clear(); };
   }, []);
 
-  return <button type="button" className="demo-control" onClick={() => apply(!on)}>{on ? ui.pauseDemos[lang] : ui.playDemos[lang]}</button>;
+  useEffect(() => {
+    seen.current.forEach((v) => (playing ? v.play().catch(() => {}) : v.pause()));
+  }, [playing]);
+
+  return <button type="button" className="demo-control" onClick={() => set(!playing)}>{playing ? ui.pauseDemos[lang] : ui.playDemos[lang]}</button>;
 }

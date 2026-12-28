@@ -5,9 +5,10 @@ import { CloudMap } from '@/components/CloudMap';
 import { ContactForm } from '@/components/ContactForm';
 import { DemoControl } from '@/components/DemoControl';
 import { ProjectGrid } from '@/components/ProjectGrid';
-import { Tile } from '@/components/Tile';
+import { Slide, Tile } from '@/components/Tile';
 import { CopyEmail } from '@/components/CopyEmail';
-import { also, path, projects, skills, ui } from '@/lib/content';
+import { Tour } from '@/components/Tour';
+import { also, path, projects, skills, tour, ui } from '@/lib/content';
 import { EMAIL, isLang, VENTURES } from '@/lib/site';
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
@@ -23,7 +24,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             <p className="lead">{ui.intro[lang]}</p>
             <p className="lead">{ui.open[lang]}</p>
             <p className="actions">
-              <a className="btn" href="#work">{ui.seeWork[lang]}</a>
+              <a className="btn" href="#tour">{ui.seeWork[lang]}</a>
               <a className="btn line" href="#contact">{ui.writeMe[lang]}</a>
             </p>
             <ul className="ventures">
@@ -34,6 +35,12 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             <Image src="/carlos.webp" alt={ui.photoAlt[lang]} width={433} height={577} sizes="420px" preload />
           </div>
         </section>
+
+        <Tour
+          lang={lang}
+          control={<DemoControl lang={lang} />}
+          slides={projects.filter((p) => tour.includes(p.slug)).map((p) => ({ slug: p.slug, name: p.name[lang], bg: p.tile.bg, fg: p.tile.fg, body: <Slide p={p} lang={lang} /> }))}
+        />
 
         <section className="work wrap" id="work">
           <h2>{ui.workTitle[lang]}</h2>

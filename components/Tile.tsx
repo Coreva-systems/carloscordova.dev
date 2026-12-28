@@ -23,3 +23,19 @@ export function Tile({ p, lang }: { p: Project; lang: Lang }) {
     </>
   );
 }
+
+/** One full screen of the scrolling tour. */
+export function Slide({ p, lang }: { p: Project; lang: Lang }) {
+  return (
+    <div className="wrap">
+      <div className="slide-text">
+        <h2>{p.name[lang]}</h2>
+        {p.coreva && <p className="by">{ui.by[lang]}</p>}
+        <p className="lead">{p.line[lang]}</p>
+        <p className="status">{p.status[lang]}</p>
+        <Link className="btn line" href={`/${lang}/work/${p.slug}`} aria-label={`${ui.seeProject[lang]}: ${p.name[lang]}`}>{ui.seeProject[lang]}</Link>
+      </div>
+      {p.art ? <Image className="art" src={p.art} alt="" width={400} height={340} unoptimized /> : <Stage p={p} lang={lang} />}
+    </div>
+  );
+}
