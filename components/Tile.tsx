@@ -24,7 +24,7 @@ export function Tile({ p, lang }: { p: Project; lang: Lang }) {
   );
 }
 
-/** One full screen of the scrolling tour. */
+/** One full screen of the project tour. */
 export function Slide({ p, lang }: { p: Project; lang: Lang }) {
   return (
     <div className="wrap">

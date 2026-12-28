@@ -42,11 +42,11 @@ dl, dd { margin: 0; }
 .photo { background: var(--sky); border-radius: 24px; display: flex; align-items: flex-end; justify-content: center; padding: 3rem 1rem 0; overflow: hidden; }
 .photo img { width: min(100%, 400px); }
 
-/* Scrolling through the tall section moves the row inside the screen that stays put. */
-.tour { height: calc(100svh + (var(--slides) - 1) * 85svh); }
-.tour-screen { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; overflow: hidden; }
-.tour-track { flex: 1; min-height: 0; display: flex; will-change: transform; touch-action: pan-y; }
-.slide { flex: 0 0 100%; min-width: 0; padding-top: 68px; display: grid; align-items: center; overflow: hidden; }
+/* One swipe, one project: scroll-snap-stop keeps a fast swipe from passing any of them. */
+.tour-screen { height: 100svh; display: flex; flex-direction: column; overflow: hidden; }
+.tour-track { flex: 1; min-height: 0; display: flex; overflow: auto hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.tour-track::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; min-width: 0; padding-top: 68px; display: grid; align-items: center; overflow: hidden; }
 .slide > .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem 4rem; align-items: center; }
 .slide h2 { margin-bottom: .75rem; }
 .slide .by { font-weight: 600; margin-bottom: 1rem; }
@@ -58,18 +58,15 @@ dl, dd { margin: 0; }
 .tour-bar { background: #fff; color: #000; }
 .tour-bar .wrap { display: flex; align-items: center; gap: 1rem; padding-block: .7rem; }
 .tour-steps { flex: 1; display: flex; gap: .5rem; min-width: 0; }
+.tour-arrow { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 2px solid #000; border-radius: 50%; background: #fff; color: #000; cursor: pointer; }
+.tour-arrow:hover:not(:disabled) { background: #000; color: #fff; }
+.tour-arrow:disabled { opacity: .3; cursor: default; }
 .tour-steps button { flex: 1; min-width: 0; min-height: 44px; padding: .5rem 0 0; border: 0; border-top: 4px solid #767676; background: none; color: var(--body); font: inherit; font-size: .9375rem; text-align: left; cursor: pointer; }
 .tour-steps button span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tour-steps button:hover { color: #000; border-color: #000; }
 .tour-steps button[aria-current] { color: #000; font-weight: 700; border-color: #1c54ff; }
 .tour .demo-control { white-space: nowrap; }
 .skip-tour { min-height: 44px; padding: .4rem 1.1rem; font-size: 1rem; white-space: nowrap; }
-@media (prefers-reduced-motion: reduce) {
-  .tour { height: auto; }
-  .tour-screen { position: relative; height: auto; }
-  .tour-track { overflow-x: auto; scroll-snap-type: x mandatory; touch-action: auto; }
-  .slide { scroll-snap-align: start; padding-block: 3rem; }
-}
 .work { padding-block: var(--step); }
 .work-tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; margin: 1.5rem 0 1.75rem; }
 .filters { display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -242,8 +239,10 @@ textarea { resize: vertical; display: block; }
   .slide .stage { width: min(100%, 62svh); justify-self: center; }
   .slide .art { width: min(60%, 28svh); }
   .tour-bar .wrap { flex-wrap: wrap; gap: .4rem .6rem; padding-block: .3rem .7rem; }
-  .tour-steps { flex-basis: 100%; }
-  .tour-steps button { position: relative; min-height: 36px; border-top-width: 5px; }
+  .tour-steps { flex-basis: calc(100% - 88px - 1.2rem); }
+  .tour-steps button { position: relative; min-height: 44px; padding: 0; border: 0; }
+  .tour-steps button::before { content: ''; position: absolute; inset: 50% 0 auto; height: 5px; margin-top: -2.5px; background: #767676; }
+  .tour-steps button[aria-current]::before { background: #1c54ff; }
   .tour-steps button span { display: none; }
   .tour .demo-control, .skip-tour { flex: 1; padding-inline: .6rem; }
   .photo img { width: 270px; }
