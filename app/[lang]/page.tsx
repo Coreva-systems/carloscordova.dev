@@ -4,12 +4,16 @@ import { Footer, Header } from '@/components/Chrome';
 import { CloudMap } from '@/components/CloudMap';
 import { ContactForm } from '@/components/ContactForm';
 import { DemoControl } from '@/components/DemoControl';
+import { Latest } from '@/components/Latest';
 import { ProjectGrid } from '@/components/ProjectGrid';
 import { Slide, Tile } from '@/components/Tile';
 import { CopyEmail } from '@/components/CopyEmail';
 import { Tour } from '@/components/Tour';
 import { also, path, projects, skills, tour, ui } from '@/lib/content';
 import { EMAIL, isLang, VENTURES } from '@/lib/site';
+
+/** Rebuilt at most once an hour, so the latest work stays current without a new deploy. */
+export const revalidate = 3600;
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
@@ -41,6 +45,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           control={<DemoControl lang={lang} />}
           slides={projects.filter((p) => tour.includes(p.slug)).map((p) => ({ slug: p.slug, name: p.name[lang], bg: p.tile.bg, fg: p.tile.fg, body: <Slide p={p} lang={lang} /> }))}
         />
+
+        <Latest lang={lang} />
 
         <section className="work wrap" id="work">
           <h2>{ui.workTitle[lang]}</h2>
