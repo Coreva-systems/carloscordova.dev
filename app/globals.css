@@ -227,7 +227,6 @@ textarea { resize: vertical; display: block; }
 @media (max-width: 860px) {
   html { scroll-padding-top: 1rem; }
   .top { position: relative; }
-  .top nav a:last-child { position: absolute; right: 1.25rem; top: .8rem; }
   .top nav { gap: 0 .9rem; }
   .top nav a { font-size: 1rem; }
   .hero, .about, .about-text, .contact .wrap, .case section, .also li { grid-template-columns: minmax(0, 1fr); }
@@ -288,3 +287,8 @@ textarea { resize: vertical; display: block; }
   .tour .demo-control, .skip-tour { flex: none; }
 }
 @media (max-width: 380px) { .tour .demo-control, .skip-tour { font-size: .9375rem; padding-inline: .4rem; } }
+/* Phones: the menu gets its own row, and the language link sits beside the name. */
+@media (max-width: 640px) {
+  .top nav { flex-basis: 100%; }
+  .top nav a:last-child { position: absolute; right: 1.25rem; top: .8rem; }
+}
