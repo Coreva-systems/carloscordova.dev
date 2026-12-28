@@ -13,7 +13,7 @@ export const filters = {
 export type Filter = keyof typeof filters;
 
 /** The projects in the scrolling tour on the home page, in order. */
-export const tour = ['cheros-pos', 'tagi-academy', 'cuidacloud', 'brisalma-dental', 'dsa-course', 'logistics'];
+export const tour = ['takiros', 'cheros-pos', 'tagi-academy', 'cuidacloud', 'brisalma-dental', 'dsa-course', 'logistics'];
 
 export type Project = {
   slug: string;
@@ -46,15 +46,58 @@ const live: T = { en: 'Open the live site', es: 'Abrir el sitio' };
 
 export const projects: Project[] = [
   {
+    slug: 'takiros',
+    tags: ['building', 'business'],
+    tile: { bg: '#f2543d', fg: '#000', wide: true },
+    name: { en: 'Takiros', es: 'Takiros' },
+    line: {
+      en: 'An online store for Takiros Drinks and Snacks, a restaurant in Ahuachapán, El Salvador.',
+      es: 'Una tienda en línea para Takiros Drinks and Snacks, un restaurante en Ahuachapán, El Salvador.',
+    },
+    status: { en: 'The store works and is in testing before it opens.', es: 'La tienda funciona y está en pruebas antes de abrir.' },
+    coreva: true,
+    demo: { desk: 'takiros', phone: 'takiros-phone', w: 1134, h: 708 },
+    problem: {
+      en: 'Takiros takes its orders by hand, over the phone and on WhatsApp. The goal is for customers to order straight from the restaurant and see how their order is going.',
+      es: 'Takiros toma sus pedidos a mano, por teléfono y WhatsApp. La meta es que el cliente pida directo al restaurante y vea cómo va su pedido.',
+    },
+    built: [
+      { en: 'An opening where the best-known dish comes together in 3D, one ingredient at a time, as you scroll.', es: 'Una entrada donde el platillo más conocido se arma en 3D, ingrediente por ingrediente, mientras bajas.' },
+      { en: 'The full menu on a 3D turntable, or as a plain list, with sizes, prices and sold-out dishes.', es: 'El menú completo en una mesa giratoria en 3D, o como lista, con tamaños, precios y platillos agotados.' },
+      { en: 'Pickup and delivery orders, with delivery zones, that reach the restaurant as a finished WhatsApp message.', es: 'Pedidos para llevar y a domicilio, con zonas de entrega, que llegan al restaurante como un mensaje de WhatsApp ya escrito.' },
+      { en: 'Links for each table, ready for QR codes.', es: 'Enlaces para cada mesa, listos para códigos QR.' },
+      { en: 'Next: the kitchen’s order board and live order status.', es: 'Lo que sigue: el tablero de pedidos de la cocina y el estado del pedido en vivo.' },
+    ],
+    decisions: [
+      {
+        title: { en: 'Keep WhatsApp', es: 'Conservar WhatsApp' },
+        body: {
+          en: 'The restaurant already answers its customers there. The store writes a clear order with the total, and nobody has to learn a new app on day one.',
+          es: 'El restaurante ya atiende a sus clientes ahí. La tienda escribe un pedido claro con el total, y nadie tiene que aprender otra app el primer día.',
+        },
+      },
+      {
+        title: { en: 'One template for many stores', es: 'Una plantilla para muchas tiendas' },
+        body: {
+          en: 'The menu, prices, hours and zones live in one settings file. The next store on Cheros starts from the same code.',
+          es: 'El menú, los precios, el horario y las zonas están en un archivo de ajustes. La próxima tienda de Cheros parte del mismo código.',
+        },
+      },
+    ],
+    stack: ['HTML', 'CSS', 'JavaScript', 'Three.js', 'Vercel'],
+    links: [],
+  },
+  {
     slug: 'cheros-pos',
     tags: ['building', 'business'],
-    tile: { bg: '#ffc02e', fg: '#000', wide: true },
+    tile: { bg: '#ffc02e', fg: '#000' },
     name: { en: 'Cheros POS', es: 'Cheros POS' },
     line: {
       en: 'A point of sale for small shops and restaurants in Latin America.',
       es: 'Un punto de venta para tiendas y restaurantes pequeños de Latinoamérica.',
     },
-    status: { en: 'In design. The brand and a page prototype are done.', es: 'En diseño. La marca y un prototipo de la página están listos.' },
+    status: { en: 'The website is online with a waiting list. I’m building the system behind it.', es: 'El sitio está en línea con lista de espera. Estoy construyendo el sistema.' },
+    demo: { desk: 'cheros-pos', phone: 'cheros-pos-phone', w: 1134, h: 708 },
     shot: { src: '/shots/cheros-pos.webp', alt: { en: 'Cheros prototype: ink-drawn characters behind a counter made of the letters of the name', es: 'Prototipo de Cheros: personajes dibujados detrás de un mostrador hecho con las letras del nombre' } },
     coreva: true,
     problem: {
@@ -63,7 +106,10 @@ export const projects: Project[] = [
     },
     built: [
       { en: 'The brand: a logo and a cast of characters, each with a job in the shop.', es: 'La marca: un logo y un elenco de personajes, cada uno con su trabajo en el negocio.' },
-      { en: 'An interactive page prototype where you can ring up a sale and see the receipt.', es: 'Un prototipo interactivo de la página donde puedes cobrar una venta y ver el ticket.' },
+      { en: 'A website where you can ring up a sale and watch it reach the kitchen, delivery and the owner, with sample data.', es: 'Un sitio donde puedes cobrar una venta y ver cómo llega a la cocina, a la entrega y a la dueña, con datos de ejemplo.' },
+      { en: 'A waiting list for business owners.', es: 'Una lista de espera para dueños de negocios.' },
+      { en: 'The first online store on Cheros, for the restaurant Takiros, in testing.', es: 'La primera tienda en línea de Cheros, para el restaurante Takiros, en pruebas.' },
+      { en: 'The start of the core: prices, delivery zones, order steps and rules that keep each store’s data apart, with 32 automated tests. It isn’t connected to the stores yet.', es: 'El inicio del núcleo: precios, zonas de entrega, pasos del pedido y reglas que separan los datos de cada tienda, con 32 pruebas automáticas. Todavía no está conectado a las tiendas.' },
       { en: 'Product research on the point-of-sale systems already used in El Salvador.', es: 'Investigación de los puntos de venta que ya se usan en El Salvador.' },
     ],
     decisions: [
@@ -75,7 +121,7 @@ export const projects: Project[] = [
         },
       },
       {
-        title: { en: 'Test the idea before writing the system', es: 'Probar la idea antes de escribir el sistema' },
+        title: { en: 'Test the idea before finishing the system', es: 'Probar la idea antes de terminar el sistema' },
         body: {
           en: 'A prototype people can tap gets better answers from shop owners than a list of features, and it costs much less to change.',
           es: 'Un prototipo que se puede tocar saca mejores respuestas de los dueños que una lista de funciones, y cuesta mucho menos cambiarlo.',
@@ -84,7 +130,7 @@ export const projects: Project[] = [
     ],
     stack: ['HTML', 'CSS', 'JavaScript', 'SVG'],
     social: 'cheros',
-    links: [],
+    links: [{ label: { en: 'Visit the website', es: 'Visitar el sitio' }, href: 'https://www.cherospos.com' }],
   },
   {
     slug: 'tagi-academy',
@@ -128,6 +174,55 @@ export const projects: Project[] = [
     stack: ['JavaScript', 'Supabase', 'PostgreSQL', 'Vercel', 'SVG', 'Playwright', 'FFmpeg', 'Python'],
     social: 'tagi',
     links: [{ label: live, href: 'https://tagiacademy.com' }],
+  },
+  {
+    slug: 'coreva-systems',
+    tags: ['online', 'business'],
+    tile: { bg: '#dcd3ff', fg: '#000', wide: true },
+    name: { en: 'Coreva Systems', es: 'Coreva Systems' },
+    line: {
+      en: 'My software agency. I build websites, online stores and automation for small businesses in the US and Latin America.',
+      es: 'Mi agencia de software. Construyo sitios web, tiendas en línea y automatizaciones para negocios pequeños en Estados Unidos y Latinoamérica.',
+    },
+    status: { en: 'I’m the founder. A new version of the site is on the way.', es: 'Soy el fundador. Viene una nueva versión del sitio.' },
+    points: [
+      { en: 'Websites and online stores', es: 'Sitios web y tiendas en línea' },
+      { en: 'Software products', es: 'Productos de software' },
+      { en: 'Automation and AI', es: 'Automatización e IA' },
+      { en: 'Tagi Academy, our coding school', es: 'Tagi Academy, nuestra escuela de programación' },
+      { en: 'English and Spanish', es: 'Inglés y español' },
+    ],
+    problem: {
+      en: 'A small business needs a site that brings in customers, and it needs to know the price before calling anyone. I built the agency’s own site to work that way.',
+      es: 'Un negocio pequeño necesita un sitio que traiga clientes, y saber el precio antes de llamar a nadie. Construí el sitio de la agencia para que funcione así.',
+    },
+    built: [
+      { en: 'A site in English and Spanish, with pages for each service and industry.', es: 'Un sitio en inglés y español, con páginas por servicio e industria.' },
+      { en: 'Checkout with Stripe, and booking for calls.', es: 'Pagos con Stripe y reservas de llamadas.' },
+      { en: 'Admin routes for invoices and identity checks.', es: 'Rutas de administración para facturas y verificación de identidad.' },
+    ],
+    decisions: [
+      {
+        title: { en: 'Two markets, one codebase', es: 'Dos mercados, un solo código' },
+        body: {
+          en: 'The US and Latin America have different prices and languages. Both live in the same project, so a fix reaches both at once.',
+          es: 'Estados Unidos y Latinoamérica tienen precios e idiomas distintos. Los dos viven en el mismo proyecto, así que un arreglo llega a ambos.',
+        },
+      },
+      {
+        title: { en: 'An order counts only when it’s paid', es: 'Un pedido cuenta solo cuando está pagado' },
+        body: {
+          en: 'Some payment methods finish checkout before the money arrives. The server verifies Stripe’s signature and waits for the paid status before it does anything.',
+          es: 'Algunos métodos terminan el proceso antes de que llegue el dinero. El servidor verifica la firma de Stripe y espera el estado de pagado antes de hacer algo.',
+        },
+      },
+    ],
+    stack: ['Next.js', 'React', 'Stripe', 'Supabase', 'React Hook Form', 'Cal.com', 'Framer Motion', 'Vercel'],
+    social: 'coreva',
+    links: [
+      { label: live, href: 'https://www.corevasystems.com/en' },
+      { label: { en: 'See the code', es: 'Ver el código' }, href: 'https://github.com/cordovacarlos22/corevasystems' },
+    ],
   },
   {
     slug: 'cuidacloud',
@@ -268,85 +363,6 @@ export const projects: Project[] = [
     ],
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Three.js', 'next-intl', 'Zod', 'Vitest', 'Playwright', 'axe', 'GitHub Actions', 'Vercel'],
     links: [{ label: { en: 'Try the demo', es: 'Probar la demo' }, href: 'https://brisalmadental.cuidacloud.com' }],
-  },
-  {
-    slug: 'takiros',
-    tags: ['building', 'business'],
-    tile: { bg: '#f2543d', fg: '#000' },
-    name: { en: 'Takiros', es: 'Takiros' },
-    line: {
-      en: 'A website for Takiros Drinks and Snacks, a restaurant in Ahuachapán, El Salvador.',
-      es: 'Un sitio web para Takiros Drinks and Snacks, un restaurante en Ahuachapán, El Salvador.',
-    },
-    status: { en: 'I’m building it right now.', es: 'Lo estoy construyendo ahora.' },
-    building: true,
-    coreva: true,
-    points: [
-      { en: 'Direct orders', es: 'Pedidos directos' },
-      { en: 'Menu by QR code', es: 'Menú con código QR' },
-      { en: 'Order status', es: 'Estado del pedido' },
-    ],
-    problem: {
-      en: 'Takiros takes its orders by hand, over the phone and on WhatsApp. The goal is for customers to order straight from the restaurant and see how their order is going.',
-      es: 'Takiros toma sus pedidos a mano, por teléfono y WhatsApp. La meta es que el cliente pida directo al restaurante y vea cómo va su pedido.',
-    },
-    built: [
-      { en: 'A menu that opens on a phone from a QR code or a link.', es: 'Un menú que se abre en el teléfono con un código QR o un enlace.' },
-      { en: 'Orders that go straight to the restaurant.', es: 'Pedidos que llegan directo al restaurante.' },
-      { en: 'The status of each order, for the table, pickup and delivery.', es: 'El estado de cada pedido, para la mesa, para llevar y a domicilio.' },
-    ],
-    decisions: [],
-    stack: [],
-    links: [],
-  },
-  {
-    slug: 'coreva-systems',
-    tags: ['online', 'business'],
-    tile: { bg: '#dcd3ff', fg: '#000', wide: true },
-    name: { en: 'Coreva Systems', es: 'Coreva Systems' },
-    line: {
-      en: 'My software agency. I build websites, online stores and automation for small businesses in the US and Latin America.',
-      es: 'Mi agencia de software. Construyo sitios web, tiendas en línea y automatizaciones para negocios pequeños en Estados Unidos y Latinoamérica.',
-    },
-    status: { en: 'I’m the founder. A new version of the site is on the way.', es: 'Soy el fundador. Viene una nueva versión del sitio.' },
-    points: [
-      { en: 'Websites and online stores', es: 'Sitios web y tiendas en línea' },
-      { en: 'Software products', es: 'Productos de software' },
-      { en: 'Automation and AI', es: 'Automatización e IA' },
-      { en: 'Tagi Academy, our coding school', es: 'Tagi Academy, nuestra escuela de programación' },
-      { en: 'English and Spanish', es: 'Inglés y español' },
-    ],
-    problem: {
-      en: 'A small business needs a site that brings in customers, and it needs to know the price before calling anyone. I built the agency’s own site to work that way.',
-      es: 'Un negocio pequeño necesita un sitio que traiga clientes, y saber el precio antes de llamar a nadie. Construí el sitio de la agencia para que funcione así.',
-    },
-    built: [
-      { en: 'A site in English and Spanish, with pages for each service and industry.', es: 'Un sitio en inglés y español, con páginas por servicio e industria.' },
-      { en: 'Checkout with Stripe, and booking for calls.', es: 'Pagos con Stripe y reservas de llamadas.' },
-      { en: 'Admin routes for invoices and identity checks.', es: 'Rutas de administración para facturas y verificación de identidad.' },
-    ],
-    decisions: [
-      {
-        title: { en: 'Two markets, one codebase', es: 'Dos mercados, un solo código' },
-        body: {
-          en: 'The US and Latin America have different prices and languages. Both live in the same project, so a fix reaches both at once.',
-          es: 'Estados Unidos y Latinoamérica tienen precios e idiomas distintos. Los dos viven en el mismo proyecto, así que un arreglo llega a ambos.',
-        },
-      },
-      {
-        title: { en: 'An order counts only when it’s paid', es: 'Un pedido cuenta solo cuando está pagado' },
-        body: {
-          en: 'Some payment methods finish checkout before the money arrives. The server verifies Stripe’s signature and waits for the paid status before it does anything.',
-          es: 'Algunos métodos terminan el proceso antes de que llegue el dinero. El servidor verifica la firma de Stripe y espera el estado de pagado antes de hacer algo.',
-        },
-      },
-    ],
-    stack: ['Next.js', 'React', 'Stripe', 'Supabase', 'React Hook Form', 'Cal.com', 'Framer Motion', 'Vercel'],
-    social: 'coreva',
-    links: [
-      { label: live, href: 'https://www.corevasystems.com/en' },
-      { label: { en: 'See the code', es: 'Ver el código' }, href: 'https://github.com/cordovacarlos22/corevasystems' },
-    ],
   },
   {
     slug: 'dsa-course',
@@ -630,6 +646,8 @@ export const ui = {
   tourTitle: { en: 'Project tour', es: 'Recorrido de proyectos' },
   skipTour: { en: 'Skip the tour', es: 'Saltar recorrido' },
   seeProject: { en: 'See the project', es: 'Ver el proyecto' },
+  latestTitle: { en: 'What I’m working on now', es: 'En qué estoy trabajando' },
+  updated: { en: 'Last updated', es: 'Última actualización:' },
   workTitle: { en: 'Everything I’m building', es: 'Todo lo que estoy construyendo' },
   also: { en: 'More code', es: 'Más código' },
   cloudTitle: { en: 'AWS Cloud Institute graduate', es: 'Graduado de AWS Cloud Institute' },
