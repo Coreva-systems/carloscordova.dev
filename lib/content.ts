@@ -2,8 +2,19 @@ import type { Lang, SOCIAL } from './site';
 
 export type T = Record<Lang, string>;
 type Shot = { src: string; alt: T };
+/** The filter buttons above the projects. */
+export const filters = {
+  online: { en: 'Online now', es: 'En línea' },
+  building: { en: 'Being built', es: 'En construcción' },
+  health: { en: 'Health', es: 'Salud' },
+  business: { en: 'Business', es: 'Negocios' },
+  education: { en: 'Education', es: 'Educación' },
+} satisfies Record<string, T>;
+export type Filter = keyof typeof filters;
+
 export type Project = {
   slug: string;
+  tags: Filter[];
   tile: { bg: string; fg: string; wide?: boolean; full?: boolean };
   /** Shown as "by Coreva Systems". */
   coreva?: boolean;
@@ -33,6 +44,7 @@ const live: T = { en: 'Open the live site', es: 'Abrir el sitio' };
 export const projects: Project[] = [
   {
     slug: 'cheros-pos',
+    tags: ['building', 'business'],
     tile: { bg: '#ffc02e', fg: '#000', wide: true },
     name: { en: 'Cheros POS', es: 'Cheros POS' },
     line: {
@@ -73,6 +85,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'tagi-academy',
+    tags: ['online', 'education'],
     tile: { bg: '#000', fg: '#fff' },
     name: { en: 'Tagi Academy', es: 'Tagi Academy' },
     line: {
@@ -115,6 +128,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'cuidacloud',
+    tags: ['building', 'health'],
     tile: { bg: '#d5e9fa', fg: '#14304a', full: true },
     name: { en: 'CuidaCloud', es: 'CuidaCloud' },
     line: {
@@ -178,6 +192,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'brisalma',
+    tags: ['online', 'health'],
     tile: { bg: '#2b3a9f', fg: '#fff', wide: true },
     name: { en: 'Clínica Brisalma', es: 'Clínica Brisalma' },
     line: { en: 'A CuidaCloud demo: a made-up medical clinic with online booking, a patient portal and a schedule for the staff.', es: 'Una demo de CuidaCloud: una clínica médica inventada con citas en línea, portal del paciente y agenda para el personal.' },
@@ -219,6 +234,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'brisalma-dental',
+    tags: ['online', 'health'],
     tile: { bg: '#f9cfdc', fg: '#4a0f2e' },
     name: { en: 'Brisalma Dental', es: 'Brisalma Dental' },
     line: { en: 'A CuidaCloud demo for dentists, with appointment times on a smile and a tooth chart in 3D.', es: 'Una demo de CuidaCloud para dentistas, con las horas en una sonrisa y un odontograma en 3D.' },
@@ -252,6 +268,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'takiros',
+    tags: ['building', 'business'],
     tile: { bg: '#f2543d', fg: '#000' },
     name: { en: 'Takiros', es: 'Takiros' },
     line: {
@@ -281,6 +298,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'coreva-systems',
+    tags: ['online', 'business'],
     tile: { bg: '#dcd3ff', fg: '#000', wide: true },
     name: { en: 'Coreva Systems', es: 'Coreva Systems' },
     line: {
@@ -329,6 +347,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'dsa-course',
+    tags: ['online', 'education'],
     tile: { bg: '#0a66b0', fg: '#fff', wide: true },
     name: { en: 'DSA in JavaScript', es: 'DSA en JavaScript' },
     line: {
@@ -371,6 +390,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'logistics',
+    tags: ['business'],
     tile: { bg: '#ff8f45', fg: '#000' },
     name: { en: 'Coreva Logistics', es: 'Coreva Logistics' },
     line: {
@@ -436,6 +456,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'varel',
+    tags: ['online', 'business'],
     tile: { bg: '#d8cdbd', fg: '#000' },
     name: { en: 'Varel', es: 'Varel' },
     line: { en: 'The launch page for my clothing brand, in two languages.', es: 'La página de lanzamiento de mi marca de ropa, en dos idiomas.' },
@@ -469,6 +490,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'clinica-arias',
+    tags: ['online', 'health'],
     tile: { bg: '#0b4f6f', fg: '#fff', wide: true },
     name: { en: 'Clínica Arias', es: 'Clínica Arias' },
     line: {
@@ -528,6 +550,37 @@ export const cloud: { step: T; services: { name: string; body: T }[] }[] = [
     { name: 'Amazon SNS', body: { en: 'Sends a notice when there is a result.', es: 'Envía un aviso cuando hay un resultado.' } } ] },
 ];
 
+type Step = { service: string; says: T; fails?: boolean };
+const start: Step[] = [
+  { service: 'Amazon S3', says: { en: 'The application, the selfie and the ID photo arrive.', es: 'Llegan la solicitud, la selfie y la foto de la identificación.' } },
+  { service: 'AWS Lambda', says: { en: 'The new files wake it up, and it starts the checks.', es: 'Los archivos nuevos la despiertan y empieza las revisiones.' } },
+  { service: 'Amazon Textract', says: { en: 'It reads the name and the date of birth on the ID. They agree with the application.', es: 'Lee el nombre y la fecha de nacimiento de la identificación. Coinciden con la solicitud.' } },
+];
+/** Two made-up applications to send through the capstone design. */
+export const runs = {
+  match: {
+    label: { en: 'One where everything matches', es: 'Una donde todo coincide' },
+    steps: [
+      ...start,
+      { service: 'Amazon Rekognition', says: { en: 'The face in the selfie is the face on the ID.', es: 'La cara de la selfie es la de la identificación.' } },
+      { service: 'Amazon SQS', says: { en: 'The license check waits its turn in the queue.', es: 'La verificación de la licencia espera su turno en la cola.' } },
+      { service: 'API Gateway', says: { en: 'The outside service answers that the license is valid.', es: 'El servicio externo responde que la licencia es válida.' } },
+      { service: 'DynamoDB', says: { en: 'The application is saved as approved.', es: 'La solicitud queda guardada como aprobada.' } },
+      { service: 'Amazon SNS', says: { en: 'The customer hears the good news. Nobody had to look at a photo by hand.', es: 'El cliente recibe la buena noticia. Nadie tuvo que revisar una foto a mano.' } },
+    ],
+  },
+  mismatch: {
+    label: { en: 'One with someone else’s selfie', es: 'Una con la selfie de otra persona' },
+    steps: [
+      ...start,
+      { service: 'Amazon Rekognition', fails: true, says: { en: 'The face in the selfie is not the face on the ID. The license check isn’t needed anymore.', es: 'La cara de la selfie no es la de la identificación. Ya no hace falta verificar la licencia.' } },
+      { service: 'DynamoDB', says: { en: 'The application is saved as rejected, with the check that failed.', es: 'La solicitud queda guardada como rechazada, con la revisión que falló.' } },
+      { service: 'Amazon SNS', says: { en: 'A notice goes out, and the account is never opened.', es: 'Sale un aviso y la cuenta nunca se abre.' } },
+    ],
+  },
+} satisfies Record<string, { label: T; steps: Step[] }> as Record<'match' | 'mismatch', { label: T; steps: Step[] }>;
+export type RunName = keyof typeof runs;
+
 export const path: { title: T; body: T }[] = [
   { title: { en: 'Founder, Coreva Systems', es: 'Fundador, Coreva Systems' }, body: { en: 'I run the agency and build its products and client sites, from the first sketch to production.', es: 'Dirijo la agencia y construyo sus productos y los sitios de clientes, del primer boceto a producción.' } },
   { title: { en: 'B.S. in Computer Engineering, UTEL', es: 'Ingeniería en Computación, UTEL' }, body: { en: 'Software engineering concentration, 2023 to 2026, with a 4.0 GPA. UTEL is an online university in Mexico.', es: 'Concentración en ingeniería de software, de 2023 a 2026, con promedio de 4.0 (GPA). UTEL es una universidad en línea de México.' } },
@@ -575,8 +628,8 @@ export const ui = {
   also: { en: 'More code', es: 'Más código' },
   cloudTitle: { en: 'AWS Cloud Institute graduate', es: 'Graduado de AWS Cloud Institute' },
   cloudBody: {
-    en: 'This is the design of my capstone project there: checking a new bank customer’s identity without running a server. Tap a service to see its job.',
-    es: 'Este es el diseño de mi proyecto final: verificar la identidad de un cliente nuevo de un banco sin mantener un servidor. Toca un servicio para ver qué hace.',
+    en: 'This is the design of my capstone project there: checking a new bank customer’s identity without running a server. Tap a service to see its job, or run the whole thing.',
+    es: 'Este es el diseño de mi proyecto final: verificar la identidad de un cliente nuevo de un banco sin mantener un servidor. Toca un servicio para ver qué hace, o ponlo todo a funcionar.',
   },
   cloudUse: {
     en: 'I also use Amazon Textract to read documents in Coreva Logistics and Amazon S3 for file storage in other projects.',
@@ -604,6 +657,19 @@ export const ui = {
   contactTitle: { en: 'Tell me what you’re building', es: 'Cuéntame qué estás construyendo' },
   contactBody: { en: 'Write to me about a role or a project, in English or Spanish. You can also email me at', es: 'Escríbeme sobre un puesto o un proyecto, en inglés o español. También puedes mandarme un correo a' },
   problem: { en: 'The problem', es: 'El problema' },
+  filterBy: { en: 'Show projects by kind', es: 'Mostrar proyectos por tipo' },
+  all: { en: 'All', es: 'Todos' },
+  runTitle: { en: 'Send a made-up application through it:', es: 'Manda una solicitud inventada:' },
+  done: { en: 'Done', es: 'Listo' },
+  failed: { en: 'No match', es: 'No coincide' },
+  skipped: { en: 'Not needed', es: 'No hizo falta' },
+  zoom: { en: 'See it bigger', es: 'Ver más grande' },
+  back: { en: 'Previous', es: 'Anterior' },
+  forward: { en: 'Next', es: 'Siguiente' },
+  close: { en: 'Close', es: 'Cerrar' },
+  copy: { en: 'Copy my email', es: 'Copiar mi correo' },
+  copied: { en: 'Copied', es: 'Copiado' },
+  notCopied: { en: 'Couldn’t copy it', es: 'No se pudo copiar' },
   willDo: { en: 'What it will do', es: 'Lo que va a hacer' },
   by: { en: 'by Coreva Systems', es: 'por Coreva Systems' },
   follow: { en: 'Follow it on', es: 'Síguelo en' },
