@@ -1,11 +1,12 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Footer, Header } from '@/components/Chrome';
 import { CloudMap } from '@/components/CloudMap';
 import { ContactForm } from '@/components/ContactForm';
 import { DemoControl } from '@/components/DemoControl';
-import { Stage } from '@/components/Stage';
+import { ProjectGrid } from '@/components/ProjectGrid';
+import { Tile } from '@/components/Tile';
+import { CopyEmail } from '@/components/CopyEmail';
 import { also, path, projects, skills, ui } from '@/lib/content';
 import { EMAIL, isLang, VENTURES } from '@/lib/site';
 
@@ -35,27 +36,15 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </section>
 
         <section className="work wrap" id="work">
-          <div className="work-head"><h2>{ui.workTitle[lang]}</h2><DemoControl lang={lang} /></div>
-          <div className="tiles">
-            {projects.map((p) => (
-              <article key={p.slug} className={p.tile.full ? 'tile full' : p.tile.wide ? 'tile wide' : 'tile'} style={{ background: p.tile.bg, color: p.tile.fg }}>
-                <div className="tile-text">
-                  <h3><Link href={`/${lang}/work/${p.slug}`}>{p.name[lang]}</Link></h3>
-                  {p.coreva && <p className="by">{ui.by[lang]}</p>}
-                  <p>{p.line[lang]}</p>
-                  <p className="status">{p.status[lang]}</p>
-                </div>
-                {p.art && <Image className="art" src={p.art} alt="" width={400} height={340} unoptimized />}
-                {p.demo || p.shot ? (
-                  <Stage p={p} lang={lang} />
-                ) : p.points ? (
-                  <ul className="points">{p.points.map((s) => <li key={s.en}>{s[lang]}</li>)}</ul>
-                ) : (
-                  <ol className="flow">{p.flow?.map((s) => <li key={s.en}>{s[lang]}</li>)}</ol>
-                )}
-              </article>
-            ))}
-          </div>
+          <h2>{ui.workTitle[lang]}</h2>
+          <ProjectGrid
+            lang={lang}
+            control={<DemoControl lang={lang} />}
+            items={projects.map((p) => ({
+              slug: p.slug, tags: p.tags, size: p.tile.full ? 'full' : p.tile.wide ? 'wide' : '', bg: p.tile.bg, fg: p.tile.fg,
+              body: <Tile p={p} lang={lang} />,
+            }))}
+          />
           <h3 className="also-title">{ui.also[lang]}</h3>
           <ul className="also">
             {also.map((a) => <li key={a.name}><a href={a.href}>{a.name}</a><span>{a.body[lang]}</span></li>)}
@@ -91,6 +80,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             <div>
               <h2>{ui.contactTitle[lang]}</h2>
               <p className="lead">{ui.contactBody[lang]} <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+              <CopyEmail lang={lang} />
             </div>
             <ContactForm lang={lang} />
           </div>
