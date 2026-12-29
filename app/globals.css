@@ -80,12 +80,22 @@ dl, dd { margin: 0; }
 
 /* The product on a laptop and a phone. Sizes follow the stage's own width. */
 .stage { position: relative; container-type: inline-size; padding: 0 4% 0 0; }
-.stage video, .stage img { display: block; width: 100%; height: auto; }
+.stage img { display: block; width: 100%; height: auto; }
+/* Skeleton, then the picture, then the video fades in over it. */
+.clip { position: relative; overflow: hidden; background: #d7dbe2; }
+.clip::before { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / .75) 50%, transparent 70%); transform: translateX(-100%); animation: skeleton 1.4s ease-in-out infinite; }
+.clip[data-ready]::before { content: none; }
+.clip img { position: relative; }
+.clip video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .35s; }
+.clip[data-playing] video { opacity: 1; }
+@keyframes skeleton { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { .clip::before { animation: none; } }
+@media (scripting: none) { .clip::before { content: none; } }
 .laptop { position: relative; width: 90%; padding: 1.3% 1.3% 1.6%; background: #000; border-radius: 2.2cqw 2.2cqw 0 0; box-shadow: 0 0 0 1px rgb(255 255 255 / .28); }
-.laptop video, .laptop img { border-radius: .9cqw .9cqw 0 0; }
+.laptop .clip, .laptop > img { border-radius: .9cqw .9cqw 0 0; }
 .laptop::after { content: ''; position: absolute; left: -4%; right: -4%; top: 100%; height: 2.4cqw; background: linear-gradient(#e4e6ea, #a9adb5); border-radius: .3cqw .3cqw 2.4cqw 2.4cqw; }
 .phone { position: absolute; right: 0; bottom: -2.4cqw; width: 21%; padding: .8cqw; background: #000; border-radius: 3.6cqw; box-shadow: 0 0 0 1px rgb(255 255 255 / .35), 0 1.2cqw 3cqw rgb(0 0 0 / .35); }
-.phone video { border-radius: 2.8cqw; }
+.phone .clip { border-radius: 2.8cqw; }
 .tile .stage { margin: auto 1.75rem 0 2.5rem; padding-bottom: 2.75rem; }
 .tile .phone { bottom: calc(2.75rem - 2.4cqw); }
 /* --x and --y follow the mouse, from -0.5 to 0.5. */

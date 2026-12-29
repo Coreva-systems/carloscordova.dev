@@ -13,6 +13,15 @@ npm run build
 ## Change the content
 All text and projects are in `lib/content.ts`, with English and Spanish side by side. Screenshots go in `public/shots/`.
 
+## Demo clips
+Each demo in `public/video` has a picture (`name.webp`), a full clip (`name.mp4`) and a small one for phones (`name-sm.mp4`). To make the small one:
+
+```
+ffmpeg -i name.mp4 -vf scale=720:-2 -an -c:v libx264 -crf 30 -preset veryslow -movflags +faststart name-sm.mp4
+```
+
+Use `scale=240:-2` for the clips that show inside the phone frame.
+
 ## Latest work
 The home page reads the Coreva-systems repositories on GitHub about once an hour and lists the products by last change (`lib/github.ts`).
 
