@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import '@fontsource-variable/instrument-sans/standard.css';
 import '../globals.css';
 import { ui } from '@/lib/content';
-import { LANGS, LINKS, SITE, EMAIL, isLang } from '@/lib/site';
+import { LANGS, SITE, SOCIAL, EMAIL, isLang } from '@/lib/site';
 
 type Props = { params: Promise<{ lang: string }> };
 export const dynamicParams = false;
@@ -29,8 +29,16 @@ export default async function Layout({ children, params }: Props & { children: R
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const person = {
-    '@context': 'https://schema.org', '@type': 'Person', name: 'Carlos Cordova', url: SITE, email: EMAIL,
-    jobTitle: 'Software engineer', image: `${SITE}/carlos.webp`, knowsLanguage: ['en', 'es'], sameAs: Object.values(LINKS),
+    '@context': 'https://schema.org', '@type': 'ProfilePage', url: `${SITE}/${lang}`, inLanguage: lang, name: ui.title[lang],
+    mainEntity: {
+      '@type': 'Person', '@id': `${SITE}/#carlos`, name: 'Carlos Cordova', url: SITE, email: EMAIL, description: ui.description[lang],
+      jobTitle: 'Software engineer', image: `${SITE}/carlos.webp`, knowsLanguage: ['en', 'es'], sameAs: Object.values(SOCIAL.me.links),
+      homeLocation: { '@type': 'City', name: 'Los Angeles, California' },
+      worksFor: { '@type': 'Organization', '@id': 'https://www.corevasystems.com/#organization', name: 'Coreva Systems', url: 'https://www.corevasystems.com' },
+      alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'UTEL' }, { '@type': 'EducationalOrganization', name: 'AWS Cloud Institute' }],
+      hasCredential: { '@type': 'EducationalOccupationalCredential', name: 'AWS Certified Cloud Practitioner' },
+      knowsAbout: ['React', 'Next.js', 'Node.js', 'TypeScript', 'AWS', 'React Native', 'PostgreSQL', 'AI engineering'],
+    },
   };
   return (
     <html lang={lang}>

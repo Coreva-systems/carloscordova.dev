@@ -619,10 +619,10 @@ export const skills: { title: T; list: string }[] = [
 ];
 
 export const ui = {
-  title: { en: 'Carlos Cordova, software engineer', es: 'Carlos Cordova, ingeniero de software' },
+  title: { en: 'Carlos Cordova, software engineer in Los Angeles', es: 'Carlos Cordova, ingeniero de software en Los Ángeles' },
   description: {
-    en: 'Software engineer and founder of Coreva Systems. I build web and mobile products with React, Next.js, Node.js and AWS, in English and Spanish.',
-    es: 'Ingeniero de software y fundador de Coreva Systems. Construyo productos web y móviles con React, Next.js, Node.js y AWS, en inglés y español.',
+    en: 'Software engineer in Los Angeles and founder of Coreva Systems. I build web and mobile products with React, Next.js, Node.js and AWS, in English and Spanish.',
+    es: 'Ingeniero de software en Los Ángeles y fundador de Coreva Systems. Construyo productos web y móviles con React, Next.js, Node.js y AWS, en inglés y español.',
   },
   skip: { en: 'Skip to content', es: 'Ir al contenido' },
   work: { en: 'Projects', es: 'Proyectos' },
@@ -632,8 +632,8 @@ export const ui = {
   other: { en: 'Español', es: 'English' },
   hero: { en: 'I design, build and ship software products', es: 'Diseño, construyo y lanzo productos de software' },
   intro: {
-    en: 'I’m Carlos Cordova, a software engineer and the founder of Coreva Systems and Tagi Academy. I work across web, mobile and AWS, in English and Spanish.',
-    es: 'Soy Carlos Cordova, ingeniero de software y fundador de Coreva Systems y Tagi Academy. Trabajo en web, móvil y AWS, en inglés y español.',
+    en: 'I’m Carlos Cordova, a software engineer in Los Angeles and the founder of Coreva Systems and Tagi Academy. I work across web, mobile and AWS, in English and Spanish.',
+    es: 'Soy Carlos Cordova, ingeniero de software en Los Ángeles y fundador de Coreva Systems y Tagi Academy. Trabajo en web, móvil y AWS, en inglés y español.',
   },
   open: { en: 'I’m looking for a full-time role in software, cloud, DevOps or AI engineering.', es: 'Busco un puesto a tiempo completo en software, nube, DevOps o ingeniería de IA.' },
   demoOf: { en: 'Demo of', es: 'Demo de' },
